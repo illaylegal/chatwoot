@@ -32,6 +32,7 @@ import CollaboratorsPage from './settingsPage/CollaboratorsPage.vue';
 import BotConfiguration from './components/BotConfiguration.vue';
 import AccountHealth from './components/AccountHealth.vue';
 import TwilioHealth from './components/TwilioHealth.vue';
+import TelegramAccountPanel from './components/TelegramAccountPanel.vue';
 import WhatsappManualMigrationDialog from './components/WhatsappManualMigrationDialog.vue';
 import WhatsappManualMigrationBanner from './components/WhatsappManualMigrationBanner.vue';
 import { FEATURE_FLAGS } from '../../../../featureFlags';
@@ -91,6 +92,7 @@ export default {
     SelectInput,
     AccountHealth,
     TwilioHealth,
+    TelegramAccountPanel,
     WhatsappManualMigrationDialog,
     WhatsappManualMigrationBanner,
     Widget,
@@ -312,7 +314,21 @@ export default {
         ];
       }
 
+      // ARKOS fork: an inbox L'Eina's Telegram bridge made for an operator's own account
+      if (this.telegramBridgeOwnerId) {
+        visibleToAllChannelTabs = [
+          ...visibleToAllChannelTabs,
+          {
+            key: 'telegram-account',
+            name: this.$t('INBOX_MGMT.TABS.TELEGRAM_ACCOUNT'),
+          },
+        ];
+      }
+
       return visibleToAllChannelTabs;
+    },
+    telegramBridgeOwnerId() {
+      return this.inbox.additional_attributes?.telegram_bridge?.owner_user_id;
     },
     currentInboxId() {
       return this.$route.params.inboxId;
@@ -1516,6 +1532,12 @@ export default {
             @register-webhook="registerWebhook"
             @go-to-configuration="goToWhatsAppConfiguration"
           />
+        </div>
+        <div
+          v-if="selectedTabKey === 'telegram-account'"
+          class="mx-6 max-w-4xl"
+        >
+          <TelegramAccountPanel :inbox-id="inbox.id" />
         </div>
         <div v-if="selectedTabKey === 'twilio-health'">
           <TwilioHealth

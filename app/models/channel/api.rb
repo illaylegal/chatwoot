@@ -30,12 +30,27 @@ class Channel::Api < ApplicationRecord
   include WebhookSecretable
   validate :ensure_valid_agent_reply_time_window
   validates :webhook_url, length: { maximum: Limits::URL_LENGTH_LIMIT }
+  before_destroy :sign_out_telegram_bridge_account, if: :telegram_bridge_owner_id
 
   def name
     'API'
   end
 
+  # ARKOS fork: the Chatwoot user whose own Telegram account L'Eina's Telegram bridge
+  # mirrors into this inbox, when the bridge made it (docs/arkos-fork.md)
+  def telegram_bridge_owner_id
+    additional_attributes.dig('telegram_bridge', 'owner_user_id')
+  end
+
   private
+
+  # Deleting the inbox ends the Telegram session too, and the bridge forgets the inbox.
+  # A bridge that cannot be told stops the deletion: the session would stay open.
+  def sign_out_telegram_bridge_account
+    TelegramBridge::Client.new.revoke(telegram_bridge_owner_id, forget_inbox: true)
+  rescue TelegramBridge::Client::Error => e
+    raise unless e.status == 404
+  end
 
   def ensure_valid_agent_reply_time_window
     return if additional_attributes['agent_reply_time_window'].blank?

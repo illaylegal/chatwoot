@@ -257,6 +257,12 @@ en:
       invalid_credentials: 'This Google Cloud key is not working. Check the project ID and key file and try again.'
     openai:
       invalid_api_key: 'OpenAI API key is invalid or revoked. Please check your key in your OpenAI dashboard.'
+    telegram_account:
+      not_configured: The Telegram bridge is not configured on this installation
+      bridge_refused: The Telegram bridge answered %{status}
+      bridge_unreachable: The Telegram bridge cannot be reached. Please try again later.
+      invalid_phone: Enter the phone number in international form, e.g. +34600000000
+      not_a_telegram_inbox: This inbox is not a Telegram account
     inboxes:
       bot_provider_conflict: 'Disconnect %{current_provider} before connecting %{requested_provider}'
       imap:

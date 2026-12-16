@@ -21,6 +21,7 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import AccessToken from './AccessToken.vue';
 import MfaSettingsCard from './MfaSettingsCard.vue';
 import ActiveSessions from './ActiveSessions.vue';
+import TelegramAccountPanel from '../inbox/components/TelegramAccountPanel.vue';
 import Policy from 'dashboard/components/policy.vue';
 import RadioCard from 'dashboard/components-next/radioCard/RadioCard.vue';
 import {
@@ -45,6 +46,7 @@ export default {
     MfaSettingsCard,
     ActiveSessions,
     BaseSettingsHeader,
+    TelegramAccountPanel,
   },
   setup() {
     const { isEditorHotKeyEnabled, updateUISettings } = useUISettings();
@@ -118,6 +120,10 @@ export default {
       return this.replaceInstallationName(
         this.$t('PROFILE_SETTINGS.FORM.ACCESS_TOKEN.NOTE')
       );
+    },
+    // ARKOS fork: operators' own Telegram accounts through L'Eina's Telegram bridge
+    hasTelegramBridge() {
+      return parseBoolean(window.chatwootConfig?.telegramBridgeEnabled);
     },
     isMfaEnabled() {
       return parseBoolean(window.chatwootConfig?.isMfaEnabled);
@@ -329,6 +335,14 @@ export default {
       :description="$t('PROFILE_SETTINGS.FORM.SECURITY_SECTION.NOTE')"
     >
       <MfaSettingsCard />
+    </SectionLayout>
+    <SectionLayout
+      v-if="hasTelegramBridge"
+      with-border
+      :title="$t('PROFILE_SETTINGS.FORM.TELEGRAM_ACCOUNT_SECTION.TITLE')"
+      :description="$t('PROFILE_SETTINGS.FORM.TELEGRAM_ACCOUNT_SECTION.NOTE')"
+    >
+      <TelegramAccountPanel />
     </SectionLayout>
     <SectionLayout
       with-border

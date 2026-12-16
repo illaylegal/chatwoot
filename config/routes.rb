@@ -384,6 +384,12 @@ Rails.application.routes.draw do
             end
           end
 
+          # ARKOS fork: an operator's own Telegram account through L'Eina's bridge
+          resource :telegram_account, only: [:show, :create, :destroy] do
+            post :code
+            post :password
+            patch 'groups/:chat_id', action: :update_group, as: :group
+          end
           resources :inbox_members, only: [:create, :show], param: :inbox_id do
             collection do
               delete :destroy
