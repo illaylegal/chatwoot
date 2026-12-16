@@ -1,4 +1,4 @@
-# The Telegram bridge of L'Eina (ARKOS fork, decision 0916 of ARKOS-MGMT/onboarding).
+# The Telegram bridge of L'Eina (ARKOS fork, decision 0918 of ARKOS-MGMT/onboarding).
 #
 # An operator's own Telegram account is signed in through the bridge, which holds
 # the session and mirrors the account into an API inbox it makes for its owner.
