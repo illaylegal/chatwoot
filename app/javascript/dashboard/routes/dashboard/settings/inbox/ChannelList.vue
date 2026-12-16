@@ -20,6 +20,11 @@ const hasTiktokConfigured = computed(() => {
   return window.chatwootConfig?.tiktokAppId;
 });
 
+// ARKOS fork: operators' own Telegram accounts through L'Eina's Telegram bridge
+const hasTelegramBridge = computed(() => {
+  return window.chatwootConfig?.telegramBridgeEnabled === 'true';
+});
+
 const channelList = computed(() => {
   const { apiChannelName } = globalConfig.value;
   const channels = [
@@ -65,6 +70,18 @@ const channelList = computed(() => {
       description: t('INBOX_MGMT.ADD.AUTH.CHANNEL.TELEGRAM.DESCRIPTION'),
       icon: 'i-woot-telegram',
     },
+    ...(hasTelegramBridge.value
+      ? [
+          {
+            key: 'telegram_account',
+            title: t('INBOX_MGMT.ADD.AUTH.CHANNEL.TELEGRAM_ACCOUNT.TITLE'),
+            description: t(
+              'INBOX_MGMT.ADD.AUTH.CHANNEL.TELEGRAM_ACCOUNT.DESCRIPTION'
+            ),
+            icon: 'i-woot-telegram',
+          },
+        ]
+      : []),
     {
       key: 'line',
       title: t('INBOX_MGMT.ADD.AUTH.CHANNEL.LINE.TITLE'),

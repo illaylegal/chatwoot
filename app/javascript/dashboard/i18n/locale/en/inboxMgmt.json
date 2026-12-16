@@ -650,6 +650,10 @@
             "TITLE": "Telegram",
             "DESCRIPTION": "Configure Telegram channel using Bot token"
           },
+          "TELEGRAM_ACCOUNT": {
+            "TITLE": "Telegram account",
+            "DESCRIPTION": "Connect your own Telegram account: private chats and the groups you choose"
+          },
           "LINE": {
             "TITLE": "Line",
             "DESCRIPTION": "Integrate your Line channel"
@@ -811,7 +815,8 @@
       "BOT_CONFIGURATION": "Bot Configuration",
       "ACCOUNT_HEALTH": "Account Health",
       "CSAT": "CSAT",
-      "CALLS": "Calls"
+      "CALLS": "Calls",
+      "TELEGRAM_ACCOUNT": "Telegram account"
     },
     "CALL_SETTINGS": {
       "SAVE": "Save changes",
@@ -1629,6 +1634,31 @@
       },
       "ENABLE_SSL": "Enable SSL",
       "AUTH_MECHANISM": "Authentication"
+    },
+    "TELEGRAM_ACCOUNT": {
+      "TITLE": "Telegram account",
+      "DESC": "Connect your own Telegram account. Private chats come in only with people already on file, and groups only once you switch them on. Nothing else leaves Telegram.",
+      "PHONE": {
+        "LABEL": "Phone number",
+        "PLACEHOLDER": "+34 600 000 000"
+      },
+      "SEND_CODE": "Send code",
+      "CODE": {
+        "LABEL": "Code Telegram sent you"
+      },
+      "PASSWORD": {
+        "LABEL": "Two-step verification password"
+      },
+      "CONTINUE": "Continue",
+      "CANCEL": "Cancel",
+      "CONNECTED_AS": "Connected as {phone}.",
+      "DISCONNECTED": "Not connected. It was disconnected here, or the session was ended in Telegram (Settings, Devices). The chats that already came in stay. Enter the phone number to connect again.",
+      "GROUPS_TITLE": "Groups and channels",
+      "GROUPS_HELP": "Nothing from a group comes in until you switch it on.",
+      "NO_GROUPS": "No groups on this account.",
+      "DISCONNECT": "Disconnect",
+      "LOADING": "Loading the Telegram account…",
+      "ERROR_MESSAGE": "Telegram did not accept this step"
     },
     "KNOWN_CONTACTS_ONLY": {
       "TITLE": "Known contacts only",

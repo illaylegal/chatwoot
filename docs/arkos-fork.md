@@ -28,6 +28,7 @@ Upstream 4.20.1 (`VERSION_CW`).
 | Change | Where | Why |
 | --- | --- | --- |
 | "Known contacts only" email inboxes | `Channel::Email#known_contacts_only`, `Imap::ImapMailbox#skipped_as_unknown_contacts_mail?`, inbox settings page | An operator's private mailbox is synced into an inbox, and only mail from, to or copying an address already on file may be stored. Stock IMAP sync stores every message. L'Eina keeps Chatwoot contacts in step with the addresses on file. |
+| "Telegram account" channel | `Api::V1::Accounts::TelegramAccountsController`, `TelegramBridge::Client`, `Channel::Api#telegram_bridge_owner_id` and its `before_destroy`; Add inbox tile (`channels/TelegramAccount.vue`), inbox settings tab and Profile settings section (`inbox/components/TelegramAccountPanel.vue`); `telegramBridgeEnabled` in `vueapp.html.erb` | An operator connects their own Telegram account where every other channel is added (decision 0916 of L'Eina, amending 0701). Chatwoot's server passes the phone, code and two-step password to L'Eina's Telegram bridge (`TELEGRAM_BRIDGE_URL`, `TELEGRAM_BRIDGE_API_KEY`), always for the signed-in user's own account; the bridge makes a stock API inbox with them as only member, marked `additional_attributes.telegram_bridge.owner_user_id`. Administrators manage it from the inbox's tab; deleting the inbox signs the account out. Without the two variables nothing shows. |
 | Own container image | `.github/workflows/publish_arkos_image.yml`; upstream's Docker Hub workflows and the Heroku review-app check (`deploy_check.yml`) only run in `chatwoot/chatwoot` | L'Eina deploys this repository's code, not upstream's image. |
 
 ## Container image
@@ -44,6 +45,8 @@ L'Eina's deployment pins one of these tags (`CHATWOOT_IMAGE`). Deploy a released
 
 - Telegram personal accounts and Telegram groups arrive through the Telegram bridge
   in `ARKOS-MGMT/onboarding` (`telegrambridge/`), which feeds an API-channel inbox.
+  Only the screens to connect and manage an account are here (above); the
+  messages travel through the stock API channel.
 - WhatsApp groups arrive through the same bridge from Wazzup.
 - Links between conversations and L'Eina's Entities, Cases and Deals live in L'Eina
   and are written back as custom attributes and labels through the stock API.
