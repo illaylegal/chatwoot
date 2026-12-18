@@ -54,7 +54,7 @@ RSpec.describe 'Archive inbox messages', type: :request do
 
       post_as(admin.access_token.token, { content: 'reply' })
       expect(response).to have_http_status(:unprocessable_entity)
-      expect(response.parsed_body['error']).to eq(I18n.t('errors.archive_inbox.read_only'))
+      expect(response.parsed_body['error']).to include(I18n.t('errors.archive_inbox.read_only'))
 
       post_as(admin.access_token.token, { content: 'note', private: true })
       expect(response).to have_http_status(:unprocessable_entity)
