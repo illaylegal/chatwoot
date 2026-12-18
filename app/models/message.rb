@@ -432,7 +432,7 @@ class Message < ApplicationRecord
   def reopen_conversation
     return if conversation.muted?
     # ARKOS fork: an archive's conversations stay as the importer left them
-    return if inbox.channel.try(:archive?)
+    return if inbox.archive?
     return unless incoming?
 
     conversation.open! if conversation.snoozed?

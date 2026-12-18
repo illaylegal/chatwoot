@@ -147,6 +147,11 @@ class Inbox < ApplicationRecord
     channel_type == 'Channel::Api'
   end
 
+  # ARKOS fork: a read-only archive inbox (Channel::Api#archive?, docs/arkos-fork.md)
+  def archive?
+    api? && channel.archive?
+  end
+
   def email?
     channel_type == 'Channel::Email'
   end

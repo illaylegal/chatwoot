@@ -178,7 +178,7 @@ class Messages::MessageBuilder
   # ARKOS fork: the importer of an archive inbox writes each message with its original time and,
   # for an outgoing one, the name of the person who wrote it in the archived system (docs/arkos-fork.md)
   def archive_params
-    return {} unless @conversation.inbox.channel.try(:archive_writer?, @user)
+    return {} unless @conversation.inbox.archive? && @conversation.inbox.channel.archive_writer?(@user)
 
     archived = {}
     archived[:created_at] = archive_created_at if @params[:created_at].present?
