@@ -650,10 +650,7 @@ export default {
         />
       </template>
     </MessageList>
-    <div
-      v-if="!isArchiveInbox"
-      class="flex relative flex-col bg-n-surface-1"
-    >
+    <div v-if="!isArchiveInbox" class="flex relative flex-col bg-n-surface-1">
       <div
         v-if="isAnyoneTyping"
         class="absolute flex items-center w-full h-0"
