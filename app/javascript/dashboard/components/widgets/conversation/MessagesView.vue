@@ -211,6 +211,10 @@ export default {
     inbox() {
       return this.$store.getters['inboxes/getInbox'](this.inboxId);
     },
+    // ARKOS fork: an archive inbox is read-only (docs/arkos-fork.md)
+    isArchiveInbox() {
+      return Boolean(this.inbox.additional_attributes?.archive?.agent_bot_id);
+    },
     typingUsersList() {
       const userList = this.$store.getters[
         'conversationTypingStatus/getUserList'
@@ -551,7 +555,13 @@ export default {
         :href-link-text="$t('CONVERSATION.INSTAGRAM_RESTRICTION_STATUS_LINK')"
       />
       <Banner
-        v-if="currentChat.anonymous_caller"
+        v-if="isArchiveInbox"
+        color-scheme="secondary"
+        class="mx-2 mt-2 overflow-hidden rounded-lg"
+        :banner-message="$t('CONVERSATION.ARCHIVE_INBOX_READ_ONLY')"
+      />
+      <Banner
+        v-else-if="currentChat.anonymous_caller"
         color-scheme="alert"
         class="mx-2 mt-2 overflow-hidden rounded-lg"
         :banner-message="$t('CONVERSATION.ANONYMOUS_CALLER_CANNOT_REPLY')"
@@ -640,7 +650,10 @@ export default {
         />
       </template>
     </MessageList>
-    <div class="flex relative flex-col bg-n-surface-1">
+    <div
+      v-if="!isArchiveInbox"
+      class="flex relative flex-col bg-n-surface-1"
+    >
       <div
         v-if="isAnyoneTyping"
         class="absolute flex items-center w-full h-0"

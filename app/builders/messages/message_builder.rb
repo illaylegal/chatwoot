@@ -172,7 +172,30 @@ class Messages::MessageBuilder
       in_reply_to: @in_reply_to,
       echo_id: @params[:echo_id],
       source_id: @params[:source_id]
-    }.merge(external_created_at).merge(automation_rule_id).merge(campaign_id).merge(template_params)
+    }.merge(external_created_at).merge(automation_rule_id).merge(campaign_id).merge(template_params).merge(archive_params)
+  end
+
+  # ARKOS fork: the importer of an archive inbox writes each message with its original time and,
+  # for an outgoing one, the name of the person who wrote it in the archived system (docs/arkos-fork.md)
+  def archive_params
+    return {} unless @conversation.inbox.channel.try(:archive_writer?, @user)
+
+    archived = {}
+    archived[:created_at] = archive_created_at if @params[:created_at].present?
+    if message_type == 'outgoing' && @params[:sender_name].present?
+      archived[:sender] = nil
+      archived[:additional_attributes] = { sender_name: @params[:sender_name].to_s }
+    end
+    archived
+  end
+
+  def archive_created_at
+    seconds = Integer(@params[:created_at].to_s, 10)
+    raise StandardError, I18n.t('errors.archive_inbox.invalid_created_at') unless seconds.positive? && seconds <= Time.current.to_i
+
+    Time.zone.at(seconds)
+  rescue ArgumentError
+    raise StandardError, I18n.t('errors.archive_inbox.invalid_created_at')
   end
 
   def email_inbox?

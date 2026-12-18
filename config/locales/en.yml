@@ -136,6 +136,9 @@ en:
         invalid: is not a valid email address
     validations:
       presence: must not be blank
+    archive_inbox:
+      read_only: This inbox is a read-only archive. Only its importer can add messages.
+      invalid_created_at: created_at must be a Unix time in seconds, in the past
     webhook:
       invalid: Invalid events
     signup:
