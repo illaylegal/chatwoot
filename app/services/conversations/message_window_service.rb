@@ -7,6 +7,8 @@ class Conversations::MessageWindowService
   end
 
   def can_reply?
+    # ARKOS fork: nobody replies from an archive inbox
+    return false if @conversation.inbox.archive?
     return true if messaging_window.blank?
 
     last_message_in_messaging_window?(messaging_window)

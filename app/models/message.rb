@@ -73,6 +73,7 @@ class Message < ApplicationRecord
   validates :inbox_id, presence: true
   validates :conversation_id, presence: true
   validates_with ContentAttributeValidator
+  validates_with ArchiveInboxWriterValidator, on: :create
   validates_with JsonSchemaValidator,
                  schema: TEMPLATE_PARAMS_SCHEMA,
                  attribute_resolver: ->(record) { record.additional_attributes }
@@ -430,6 +431,8 @@ class Message < ApplicationRecord
 
   def reopen_conversation
     return if conversation.muted?
+    # ARKOS fork: an archive's conversations stay as the importer left them
+    return if inbox.archive?
     return unless incoming?
 
     conversation.open! if conversation.snoozed?

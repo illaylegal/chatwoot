@@ -42,6 +42,20 @@ class Channel::Api < ApplicationRecord
     additional_attributes.dig('telegram_bridge', 'owner_user_id')
   end
 
+  # ARKOS fork: a read-only archive of another system's chats (the Kommo archive).
+  # Only this agent bot, the importer, may write to it (docs/arkos-fork.md)
+  def archive_agent_bot_id
+    additional_attributes.dig('archive', 'agent_bot_id')
+  end
+
+  def archive?
+    archive_agent_bot_id.present?
+  end
+
+  def archive_writer?(actor)
+    archive? && actor.is_a?(AgentBot) && actor.id == archive_agent_bot_id.to_i
+  end
+
   private
 
   # Deleting the inbox ends the Telegram session too, and the bridge forgets the inbox.
